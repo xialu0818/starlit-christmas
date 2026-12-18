@@ -1,0 +1,8 @@
+.check/
+node_modules/
+*.log
+release/*.zip
+*.local.json
+送给*的圣诞树.*
+.DS_Store
+Thumbs.db

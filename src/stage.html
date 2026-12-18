@@ -1,0 +1,129 @@
+<section id="stage" aria-label="圣诞树场景">
+  <div class="winter"></div>
+  <div class="veil"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <header class="stage-head">
+    <button class="glass return" id="reunite" hidden><i data-icon="back"></i>返回圣诞树</button>
+    <div id="brand">
+      <svg width="38" height="48" viewBox="0 0 42 52" fill="none" aria-hidden="true">
+        <path d="M22 0l1.9 5.2L29 6.8l-5.1 1.6L22 14l-1.8-5.6L15 6.8l5.2-1.6Z" fill="currentColor" />
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 13Q19 19 12 22Q18 24 27 18Q30 20 20 25L6 32Q17 35 32 25Q35 29 19 35L2 42Q20 48 40 36"
+            stroke-width="1.85"
+          />
+          <path d="M25 15l4 4m1 3 5 5m0 4 5 5M21 44v6" stroke-width="1.5" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="9" cy="16" r="1.35" />
+          <circle cx="36" cy="19" r="1.2" />
+          <circle cx="14" cy="27" r="1.25" />
+          <circle cx="25" cy="34" r="1.5" />
+          <circle cx="34" cy="45" r="1.3" />
+        </g>
+      </svg>
+      <div>
+        星落圣诞
+        <small>STARLIT CHRISTMAS</small>
+      </div>
+    </div>
+    <button class="glass return" id="back" hidden>
+      <i data-icon="back"></i>
+      返回编辑
+    </button>
+    <button class="round" id="again" data-icon="reset" title="重新开场" aria-label="重新开场" hidden></button>
+    <div class="scene-tools">
+      <button
+        id="albumPreview"
+        class="round"
+        title="星空相册"
+        aria-label="星空相册"
+        data-icon="photo"
+        hidden
+      ></button>
+      <button id="sound" class="round" title="播放音乐" aria-label="播放音乐" data-icon="note"></button>
+      <button id="expand" class="round" title="全屏欣赏" aria-label="全屏欣赏" data-icon="full"></button>
+    </div>
+  </header>
+  <div class="script" role="img" aria-label="Merry Christmas"></div>
+  <div id="ornaments"></div>
+  <section id="orbit" aria-label="星空相册" hidden>
+    <h2>星空相册<small>CHRISTMAS MEMORIES</small></h2>
+    <div class="orbit-controls">
+      <p id="memory" aria-live="polite"></p>
+      <div class="paging glass">
+        <button id="orbitPrev" data-icon="left" aria-label="上一张"></button>
+        <span id="orbitCount"></span>
+        <button id="orbitNext" data-icon="right" aria-label="下一张"></button>
+      </div>
+      <p id="orbitHint">左右滑动切换 · 轻点照片放大</p>
+    </div>
+  </section>
+  <button id="wonder" title="点亮星星，变换粒子" aria-label="点亮星星，变换粒子"></button>
+  <button id="dedication" aria-label="展开祝福信">
+    <span class="recipient">
+      <em>To.</em>
+      <span id="forName"></span>
+    </span>
+    <span id="oneLine"></span>
+  </button>
+  <div class="gesture">
+    <i data-icon="drag"></i>
+    <span id="tips">拖动旋转 · 点击星星变换形态</span>
+  </div>
+  <div class="actions glass" hidden>
+    <button id="magic">
+      <i data-icon="spark"></i>
+      变幻
+    </button>
+    <button id="memories">
+      <i data-icon="photo"></i>
+      相册
+    </button>
+    <button id="read">
+      <i data-icon="mail"></i>
+      读信
+    </button>
+  </div>
+  <div id="opening" hidden>
+    <button id="unseal" aria-label="拆开礼物">
+      <span class="envelope"></span>
+      <strong id="hello"></strong>
+      <span class="open-copy" id="openCopy"></span>
+      <span class="open-gift">
+        <i data-icon="gift"></i>
+        拆开礼物
+      </span>
+      <span id="withSound">建议开启声音</span>
+    </button>
+  </div>
+  <dialog id="gallery" aria-label="照片回忆" class="viewer-dialog">
+    <button class="round dismiss" data-icon="close" aria-label="关闭大图"></button>
+    <div class="album">
+      <button class="round prev" data-icon="left" aria-label="上一张"></button>
+      <figure>
+        <img id="fullImage" alt="回忆照片" draggable="false" />
+        <figcaption>
+          <span id="caption"></span>
+          <span id="count"></span>
+        </figcaption>
+      </figure>
+      <button class="round next" data-icon="right" aria-label="下一张"></button>
+    </div>
+  </dialog>
+  <dialog id="letter" class="viewer-dialog" aria-label="圣诞祝福信">
+    <article>
+      <button class="dismiss" data-icon="close" aria-label="关闭信件"></button>
+      <div class="letter-star">✧　✦　✧</div>
+      <h2 id="letterName"></h2>
+      <p id="letterText"></p>
+      <small id="days"></small>
+      <footer id="signature"></footer>
+      <button id="finale">
+        <i data-icon="spark"></i>
+        看一场星光魔法
+      </button>
+    </article>
+  </dialog>
+</section>

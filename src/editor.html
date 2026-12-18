@@ -1,0 +1,209 @@
+<aside id="editor" aria-label="制作器">
+  <header class="editor-head">
+    <h1>
+      定制圣诞树
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path
+          d="M13 4Q14.3 15.6 24 17Q14.5 18.5 13 30Q11.4 18.5 2 17Q11.5 15.7 13 4ZM25 1Q25.7 7.3 31 8Q25.7 8.7 25 15Q24.2 8.7 19 8Q24.2 7.3 25 1Z"
+        />
+      </svg>
+    </h1>
+    <button id="reset" class="txt">
+      <i data-icon="reset"></i>
+      重置
+    </button>
+  </header>
+  <div class="edit-scroll">
+    <div class="fields">
+      <section class="theme-section">
+        <h2>选择主题</h2>
+        <div id="themes" role="group" aria-label="选择主题"></div>
+      </section>
+      <div class="names">
+        <label>
+          送给
+          <input id="recipient" maxlength="20" placeholder="收礼人的名字" autocomplete="off" />
+        </label>
+        <label>
+          署名
+          <input id="sender" maxlength="20" placeholder="你的名字" autocomplete="off" />
+        </label>
+      </div>
+      <label>
+        圣诞祝福
+        <div class="area">
+          <textarea id="wish" maxlength="300" rows="3" placeholder="写下你想说的话…"></textarea>
+          <small id="length">0 / 300</small>
+        </div>
+      </label>
+      <section>
+        <div class="row">
+          <h2>
+            回忆照片
+            <small id="total">0 / 12</small>
+          </h2>
+          <button id="sort" class="txt" hidden>编辑照片</button>
+        </div>
+        <input
+          id="images"
+          hidden
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif"
+        />
+        <div id="drop">
+          <button id="addPhoto">
+            <i data-icon="addphoto"></i>
+            <span>
+              <b>点击上传或拖入照片</b>
+              <small>支持 JPG、PNG、WebP 等格式</small>
+            </span>
+          </button>
+          <div id="thumbs" hidden></div>
+        </div>
+      </section>
+      <section class="music-section">
+        <div class="row">
+          <h2><label for="music">背景音乐</label></h2>
+          <button id="addAudio" class="txt">
+            <i data-icon="upload"></i>
+            上传音乐
+          </button>
+        </div>
+        <input hidden id="audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" />
+        <div class="sound-row">
+          <i data-icon="note"></i>
+          <select id="music">
+            <option value="bells">星夜八音盒</option>
+            <option value="snow">落雪钢琴曲</option>
+            <option value="off">无音乐</option>
+          </select>
+          <i class="chevron" data-icon="down"></i>
+          <button id="sample" data-icon="play" title="试听音乐" aria-label="试听音乐"></button>
+        </div>
+      </section>
+      <button id="advanced">
+        <i data-icon="settings"></i>
+        更多设置
+        <i data-icon="right"></i>
+      </button>
+    </div>
+  </div>
+  <footer class="generate">
+    <div>
+      <button id="preview" class="secondary">
+        <i data-icon="eye"></i>
+        预览礼物
+      </button>
+      <button id="export" class="primary">
+        <i data-icon="gift"></i>
+        生成礼物
+      </button>
+    </div>
+    <small>
+      <i data-icon="lock"></i>
+      照片和音乐仅在本机处理，不会上传
+    </small>
+  </footer>
+</aside>
+<dialog class="sheet" id="settings" aria-labelledby="settingsTitle">
+  <button class="dismiss" data-icon="close" aria-label="关闭"></button>
+  <h2 id="settingsTitle">更多设置</h2>
+  <label>
+    开场寄语
+    <input id="openingText" maxlength="46" placeholder="一份给你的圣诞惊喜" />
+  </label>
+  <label>
+    纪念日
+    <small>可选 · 在信中显示纪念天数</small>
+    <input type="date" id="date" min="0001-01-01" max="9999-12-31" />
+  </label>
+  <label class="range">
+    飘雪密度
+    <input type="range" min="0" max="100" id="snow" />
+    <output></output>
+  </label>
+  <label class="range">
+    旋转速度
+    <input type="range" min="0" max="100" id="speed" />
+    <output></output>
+  </label>
+  <label class="range">
+    音乐音量
+    <input type="range" min="0" max="100" id="volume" />
+    <output></output>
+  </label>
+  <p class="muted">设置会实时生效。需要稍后继续制作？可以把当前内容存为本地草稿。</p>
+  <div class="duo">
+    <button class="secondary" id="loadDraft">
+      <i data-icon="upload"></i>
+      载入草稿
+    </button>
+    <button class="secondary" id="saveDraft">
+      <i data-icon="download"></i>
+      保存草稿
+    </button>
+  </div>
+  <input hidden type="file" id="draft" accept="application/json,.json" />
+  <button id="finish" class="primary">完成</button>
+</dialog>
+<dialog class="sheet" id="editPhoto" aria-label="编辑照片">
+  <button class="dismiss" data-icon="close" aria-label="关闭"></button>
+  <h2>
+    编辑照片
+    <small id="photoNumber"></small>
+  </h2>
+  <div class="switch-photo">
+    <button data-icon="left" id="lastPhoto" aria-label="上一张照片"></button>
+    <img id="editImage" alt="当前照片" />
+    <button data-icon="right" id="nextPhoto" aria-label="下一张照片"></button>
+  </div>
+  <label>
+    照片配文
+    <small>可选</small>
+    <textarea id="description" maxlength="80" rows="2" placeholder="记下这一天，或写一句悄悄话…"></textarea>
+  </label>
+  <div class="row">
+    <button id="delete" class="txt">
+      <i data-icon="trash"></i>
+      删除
+    </button>
+    <div class="order">
+      <button class="txt" id="moveLeft">
+        <i data-icon="left"></i>
+        前移
+      </button>
+      <button class="txt" id="moveRight">
+        后移
+        <i data-icon="right"></i>
+      </button>
+    </div>
+  </div>
+  <button class="primary" id="photoDone">完成</button>
+</dialog>
+<dialog class="sheet" id="result" aria-labelledby="resultTitle">
+  <button class="dismiss" data-icon="close" aria-label="关闭"></button>
+  <span class="gift-badge" data-icon="gift"></span>
+  <h2 id="resultTitle">礼物已生成</h2>
+  <p id="filename"></p>
+  <div class="guide">
+    <b>怎么送给朋友？</b>
+    <ol>
+      <li>下载下方的 HTML 文件，作为文件发送给对方。</li>
+      <li>请对方先保存文件，再用浏览器打开。若聊天软件或手机只能预览，请改用电脑浏览器。</li>
+    </ol>
+  </div>
+  <p class="muted">礼物包含照片、文字和所选音乐，没有加密。请只发给信任的人。</p>
+  <a class="primary" id="download" download>
+    <i data-icon="download"></i>
+    下载礼物文件
+  </a>
+</dialog>
+<dialog class="sheet" id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">重新开始制作？</h2>
+  <p class="muted" id="confirmText"></p>
+  <div class="duo">
+    <button class="secondary" id="cancel">取消</button>
+    <button class="primary" id="accept">确认重置</button>
+  </div>
+</dialog>
